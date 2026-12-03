@@ -1,0 +1,31 @@
+{
+  "name": "hashfor-email-sender-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "cli": "node --env-file-if-exists=.env.local cli.js",
+    "import-local": "node --env-file-if-exists=.env.local scripts/import-local.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@gradio/client": "^2.9.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@upstash/redis": "^1.41.1",
+    "@vercel/blob": "^2.9.0",
+    "csv-parse": "^7.0.3",
+    "next": "^16.5.0",
+    "nodemailer": "^10.6.3",
+    "nunjucks": "^3.2.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "satori": "^0.64.3",
+    "workflow": "^5.8.2",
+    "yaml": "^2.9.1"
+  }
+}

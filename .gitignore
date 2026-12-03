@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.local-data/
+.workflow-data/
+.env*.local
+.vercel
+/.swc
