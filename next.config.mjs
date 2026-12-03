@@ -4,6 +4,13 @@ import { withWorkflow } from "workflow/next";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
+// Off Vercel, Workflow keeps its run state on disk. With STORAGE_DIR (e.g. a Railway volume) put it there,
+// next to the app's data, so running campaigns survive a redeploy. Must be set before withWorkflow().
+if (!process.env.VERCEL_DEPLOYMENT_ID && process.env.STORAGE_DIR && !process.env.WORKFLOW_TARGET_WORLD) {
+  process.env.WORKFLOW_TARGET_WORLD = "local";
+  process.env.WORKFLOW_LOCAL_DATA_DIR = path.join(path.resolve(process.env.STORAGE_DIR), "workflow");
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,

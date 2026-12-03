@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// One-time import of the data the old (disk-based) app kept, into Redis + Vercel Blob.
+// One-time import of the data the old app kept (in the project folder) into the backend's storage:
+// the Vercel Blob store when BLOB_READ_WRITE_TOKEN is set, otherwise STORAGE_DIR.
 //
 //   cd backend && vercel env pull .env.local && npm run import-local -- ..
 //
@@ -18,7 +19,7 @@ const src = path.resolve(process.argv[2] || "..");
 const p = (...a) => path.join(src, ...a);
 const exists = (f) => fs.existsSync(f);
 const say = (s) => console.log("  " + s);
-console.log(`Importing from ${src}\n`);
+console.log(`Importing from ${src} into ${store.storageKind() === "blob" ? "Vercel Blob" : store.STORAGE_DIR}\n`);
 
 const cfgFile = [p("config.yaml"), p("backend", "defaults", "config.yaml")].find(exists);
 if (cfgFile) {
@@ -56,7 +57,7 @@ if (exists(p("data", "audits"))) {
   for (const f of fs.readdirSync(p("data", "audits")).filter((f) => f.endsWith(".json"))) {
     const file = p("data", "audits", f);
     if (Date.now() - fs.statSync(file).mtimeMs > store.AUDIT_CACHE_DAYS * 86400e3) continue;
-    await store.saveAuditCache(f.replace(/\.json$/, ""), JSON.parse(fs.readFileSync(file, "utf8")));
+    await store.saveAuditCache(f.replace(/\.json$/, ""), JSON.parse(fs.readFileSync(file, "utf8")), fs.statSync(file).mtimeMs);
     audits++;
   }
   say(`${audits} cached audits ← data/audits/`);

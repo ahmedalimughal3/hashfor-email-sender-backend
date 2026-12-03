@@ -10,7 +10,10 @@ const same = (a, b) =>
 export function proxy(request) {
   const secret = process.env.API_SECRET || "";
   if (!secret) {
-    if (process.env.VERCEL) return NextResponse.json({ error: "Backend misconfigured: set API_SECRET." }, { status: 500 });
+    // Any deployed server (Vercel, Railway, `next start`…) must have it; only `next dev` runs without.
+    if (process.env.VERCEL || process.env.NODE_ENV === "production") {
+      return NextResponse.json({ error: "Backend misconfigured: set API_SECRET." }, { status: 500 });
+    }
     return NextResponse.next(); // local development
   }
   const key = request.headers.get("x-api-key") || "";
