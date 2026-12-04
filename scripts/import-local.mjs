@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // One-time import of the data the old app kept (in the project folder) into the backend's storage:
-// the Vercel Blob store when BLOB_READ_WRITE_TOKEN is set, otherwise STORAGE_DIR.
+// into STORAGE_DIR.
 //
-//   cd backend && vercel env pull .env.local && npm run import-local -- ..
+//   cd backend && npm run import-local -- ..
 //
 // The argument is the old app folder (default: the parent folder). Imports, if present:
 //   config.yaml (or defaults/config.yaml), templates/*.html, .env (SMTP_* only), data/sent_log.csv,
@@ -19,7 +19,7 @@ const src = path.resolve(process.argv[2] || "..");
 const p = (...a) => path.join(src, ...a);
 const exists = (f) => fs.existsSync(f);
 const say = (s) => console.log("  " + s);
-console.log(`Importing from ${src} into ${store.storageKind() === "blob" ? "Vercel Blob" : store.STORAGE_DIR}\n`);
+console.log(`Importing from ${src} into ${store.STORAGE_DIR}\n`);
 
 const cfgFile = [p("config.yaml"), p("backend", "defaults", "config.yaml")].find(exists);
 if (cfgFile) {

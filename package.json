@@ -16,7 +16,6 @@
   "dependencies": {
     "@gradio/client": "^2.9.0",
     "@resvg/resvg-js": "^2.6.2",
-    "@vercel/blob": "^2.9.0",
     "csv-parse": "^7.0.3",
     "next": "^16.5.0",
     "nodemailer": "^10.6.3",
