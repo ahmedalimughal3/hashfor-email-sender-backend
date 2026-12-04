@@ -17,6 +17,7 @@
     "@gradio/client": "^2.9.0",
     "@resvg/resvg-js": "^2.6.2",
     "csv-parse": "^7.0.3",
+    "mongodb": "^7.10.0",
     "next": "^16.5.0",
     "nodemailer": "^10.6.3",
     "nunjucks": "^3.2.4",
